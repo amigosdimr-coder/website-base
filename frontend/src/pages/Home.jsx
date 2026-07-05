@@ -30,10 +30,10 @@ export default function Home() {
         </div>
         <div className="relative max-w-7xl mx-auto px-6 pt-24 pb-32 text-center text-white">
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight">
-            Find your dream home in India
+            Homes that feel like home.
           </h1>
           <p className="mt-4 text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
-            Browse verified listings, watch property reels and take immersive 360° virtual tours — all in one place.
+            Buy, rent or sell across India's top cities — with verified listings, immersive 360° tours and property reels you'll actually enjoy watching.
           </p>
           <div className="mt-8">
             <SearchBar />

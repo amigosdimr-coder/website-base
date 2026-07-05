@@ -11,17 +11,26 @@ export default function SearchBar({ compact = false }) {
 
   const submit = (e) => {
     e?.preventDefault();
+    if (tab === "sell") {
+      navigate("/post");
+      return;
+    }
     const params = new URLSearchParams();
     params.set("listingType", tab);
     if (q) params.set("q", q);
     navigate(`/search?${params.toString()}`);
   };
 
+  const handleTabChange = (v) => {
+    setTab(v);
+    if (v === "sell") navigate("/post");
+  };
+
   return (
     <div className={compact ? "w-full max-w-2xl" : "w-full max-w-3xl mx-auto"}>
-      <Tabs value={tab} onValueChange={setTab} className="mb-3">
+      <Tabs value={tab} onValueChange={handleTabChange} className="mb-3">
         <TabsList className="bg-transparent p-0 h-auto gap-2">
-          {[{v:"sale",l:"Buy"},{v:"rent",l:"Rent"},{v:"sold",l:"Sold"}].map(t => (
+          {[{v:"sale",l:"Buy"},{v:"rent",l:"Rent"},{v:"sell",l:"Sell"}].map(t => (
             <TabsTrigger
               key={t.v}
               value={t.v}
@@ -41,11 +50,12 @@ export default function SearchBar({ compact = false }) {
           type="text"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search by city, locality, project or landmark"
+          placeholder={tab === "sell" ? "Sell your home on residin.in \u2014 click Search to post" : "Search by city, locality, project or landmark"}
           className="flex-1 py-4 px-2 text-base outline-none text-gray-900 placeholder:text-gray-400"
+          disabled={tab === "sell"}
         />
         <Button type="submit" className="m-1.5 bg-[#006AFF] hover:bg-[#0055cc] text-white h-11 px-5 zbtn">
-          <Search className="w-4 h-4 mr-1" /> Search
+          <Search className="w-4 h-4 mr-1" /> {tab === "sell" ? "Post listing" : "Search"}
         </Button>
       </form>
     </div>
